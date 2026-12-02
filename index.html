@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在线看免费_免费影视剧集资源_在线观影平台</title>
+<meta name="description" content="在线看免费聚合可免费观看的影视剧集、纪录片与综艺资源，含类型分类、更新动态、深度解析、观看指南与真实用户评论，适合想找免费片源、判断片源质量与追更节奏的观众参考。">
+<meta name="keywords" content="免费影视资源,在线观影平台,免费剧集,纪录片片源,综艺在线">
+<style>
+:root{
+  --bg:#0d1117;
+  --panel:#151b23;
+  --panel-2:#1b232d;
+  --line:#2a3441;
+  --line-soft:#222b36;
+  --text:#e8edf3;
+  --text-dim:#9aa7b5;
+  --text-mute:#6e7c8b;
+  --brand:#ff5c4d;
+  --brand-2:#ffb03a;
+  --accent:#38d39f;
+  --accent-2:#4aa8ff;
+  --radius:14px;
+  --radius-sm:9px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --head-h:60px;
+  --notice-h:38px;
+  --sticky:calc(var(--head-h) + var(--notice-h));
+  --maxw:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font);line-height:1.7;font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin:5px 0}
+:target{scroll-margin-top:calc(var(--sticky) + 14px)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ---------- 公告条 ---------- */
+.notice{
+  position:sticky;top:0;z-index:60;
+  height:var(--notice-h);
+  background:linear-gradient(90deg,#26140f,#1c2530 60%,#12202a);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;
+  font-size:13px;color:var(--text-dim);
+  overflow:hidden;
+}
+.notice .wrap{display:flex;align-items:center;gap:12px;width:100%}
+.notice .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none;box-shadow:0 0 0 4px rgba(255,92,77,.16)}
+.notice strong{color:var(--text)}
+.notice .tag{
+  flex:none;background:rgba(255,92,77,.16);color:#ffb8b0;
+  border:1px solid rgba(255,92,77,.35);
+  border-radius:999px;padding:1px 9px;font-size:11px;letter-spacing:.5px;
+}
+.notice .ticker{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.notice a{color:var(--brand-2);white-space:nowrap}
+
+/* ---------- 页头 ---------- */
+.header{
+  position:sticky;top:var(--notice-h);z-index:55;
+  height:var(--head-h);
+  background:rgba(13,17,23,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header .wrap{display:flex;align-items:center;gap:22px;height:100%}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand .mark{width:34px;height:34px;flex:none}
+.brand-text{font-size:18px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.brand-text em{font-style:normal;color:var(--brand)}
+.nav{display:flex;gap:4px;align-items:center;font-size:14px;flex-wrap:nowrap;overflow:hidden}
+.nav a{
+  padding:7px 11px;border-radius:8px;color:var(--text-dim);
+  white-space:nowrap;transition:.18s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--panel-2);color:var(--text);outline:none}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.search{
+  display:flex;align-items:center;gap:6px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:5px 6px 5px 12px;
+}
+.search input{
+  background:transparent;border:0;outline:none;color:var(--text);
+  font-size:13px;width:130px;font-family:inherit;
+}
+.search input::placeholder{color:var(--text-mute)}
+.search button{
+  border:0;background:var(--brand);color:#fff;font-size:12px;
+  padding:5px 12px;border-radius:999px;cursor:pointer;font-family:inherit;
+}
+.search button:hover{background:#ff7466}
+.btn-ghost{
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--text-dim);font-size:13px;padding:7px 14px;border-radius:999px;
+  cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+.btn-ghost:hover{color:var(--text);border-color:#3a4756}
+.menu-btn{display:none}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 420px at 82% -10%,rgba(255,92,77,.20),transparent 62%),
+    radial-gradient(760px 400px at 8% 110%,rgba(74,168,255,.16),transparent 60%),
+    linear-gradient(180deg,#101722,#0d1117);
+}
+.hero .wrap{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:40px;
+  padding-top:52px;padding-bottom:52px;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:1.5px;color:var(--brand-2);
+  border:1px solid rgba(255,176,58,.35);background:rgba(255,176,58,.08);
+  padding:4px 12px;border-radius:999px;margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(30px,4.4vw,50px);letter-spacing:1px;margin-bottom:16px;
+  background:linear-gradient(120deg,#fff 20%,#ffd5cf 55%,#ffb03a 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .lead{color:var(--text-dim);font-size:16px;max-width:560px;margin-bottom:24px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--brand),#ff8a3d);
+  color:#fff;font-weight:700;font-size:14px;
+  padding:11px 22px;border-radius:999px;border:0;cursor:pointer;
+  box-shadow:0 8px 22px rgba(255,92,77,.28);font-family:inherit;
+}
+.btn-primary:hover{filter:brightness(1.06)}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap}
+.hero-stats div{font-size:12px;color:var(--text-mute)}
+.hero-stats b{display:block;font-size:20px;color:var(--text);font-weight:800;letter-spacing:.5px}
+.hero-visual{position:relative}
+.screen{
+  border-radius:18px;overflow:hidden;border:1px solid #2f3b49;
+  background:#0a0f15;box-shadow:var(--shadow);position:relative;
+}
+.screen img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;opacity:.92}
+.screen .play{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+}
+.screen .play span{
+  width:62px;height:62px;border-radius:50%;
+  background:rgba(255,92,77,.92);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 12px rgba(255,92,77,.16);
+}
+.screen .play svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+.screen-bar{
+  position:absolute;left:0;right:0;bottom:0;padding:10px 14px;
+  background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);
+  font-size:12px;color:#dfe6ee;display:flex;justify-content:space-between;gap:10px;
+}
+.float-card{
+  position:absolute;right:-8px;bottom:-24px;
+  background:var(--panel-2);border:1px solid var(--line);
+  border-radius:12px;padding:10px 14px;font-size:12px;color:var(--text-dim);
+  box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;
+}
+.float-card b{color:var(--accent);font-size:14px}
+
+/* ---------- 主体三栏 ---------- */
+.layout{
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr) 250px;
+  gap:28px;padding:34px 0 10px;
+}
+.col-left,.col-right{position:relative}
+.side-sticky{position:sticky;top:calc(var(--sticky) + 18px)}
+.panel{
+  background:var(--panel);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:16px;
+}
+.panel + .panel{margin-top:16px}
+.panel h4{
+  font-size:12px;letter-spacing:1.4px;color:var(--text-mute);
+  text-transform:uppercase;margin-bottom:12px;font-weight:700;
+}
+.chan-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.chan-list a{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--text-dim);
+}
+.chan-list a:hover,.chan-list a:focus-visible{background:var(--panel-2);color:var(--text);outline:none}
+.chan-list .n{font-size:11px;color:var(--text-mute)}
+.rank-list{list-style:none;padding:0;margin:0;counter-reset:rk}
+.rank-list li{
+  counter-increment:rk;display:flex;gap:10px;align-items:flex-start;
+  padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:13px;
+}
+.rank-list li:last-child{border-bottom:0}
+.rank-list li::before{
+  content:counter(rk);flex:none;width:18px;height:18px;border-radius:5px;
+  background:var(--panel-2);color:var(--text-mute);font-size:11px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:2px;
+}
+.rank-list li:nth-child(1)::before{background:var(--brand);color:#fff}
+.rank-list li:nth-child(2)::before{background:#ff8a3d;color:#fff}
+.rank-list li:nth-child(3)::before{background:#ffb03a;color:#2a1a05}
+.rank-list a{color:var(--text-dim)}
+.rank-list a:hover{color:var(--brand-2)}
+.rank-list .h{font-size:11px;color:var(--text-mute);white-space:nowrap;margin-left:auto}
+.upd-list{list-style:none;padding:0;margin:0}
+.upd-list li{padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:12.5px;color:var(--text-dim)}
+.upd-list li:last-child{border-bottom:0}
+.upd-list b{color:var(--text);font-weight:600;display:block;font-size:13px}
+.upd-list span{color:var(--text-mute);font-size:11px}
+
+/* ---------- 板块通用 ---------- */
+.section{margin-bottom:44px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.sec-head h2{
+  font-size:21px;letter-spacing:.4px;position:relative;padding-left:14px;
+}
+.sec-head h2::before{
+  content:"";position:absolute;left:0;top:5px;bottom:5px;width:4px;border-radius:2px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-2));
+}
+.sec-head .sub{font-size:13px;color:var(--text-mute)}
+.sec-head .link{font-size:13px;color:var(--brand-2)}
+.sec-head .link:hover{text-decoration:underline}
+
+/* 概览 */
+.overview{
+  background:linear-gradient(135deg,rgba(255,92,77,.07),rgba(74,168,255,.05));
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+}
+.overview p{color:#c3cedb;font-size:14.5px}
+.overview p:last-child{margin-bottom:0}
+.overview .hl{color:var(--brand-2);font-weight:600}
+
+/* 卡片网格 */
+.grid-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.2s;
+}
+.card:hover{border-color:#3a4756;transform:translateY(-2px)}
+.card .cover{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0a0f15}
+.card .cover img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .cover img{transform:scale(1.05)}
+.card .badge{
+  position:absolute;top:9px;left:9px;
+  background:rgba(13,17,23,.82);border:1px solid rgba(255,255,255,.14);
+  color:#ffd9a8;font-size:11px;padding:2px 8px;border-radius:6px;backdrop-filter:blur(4px);
+}
+.card .score{
+  position:absolute;top:9px;right:9px;background:var(--brand);color:#fff;
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;
+}
+.card .body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:15px;letter-spacing:.2px}
+.card .meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  font-size:11px;color:var(--text-dim);background:var(--panel-2);
+  border:1px solid var(--line-soft);border-radius:6px;padding:1px 7px;
+}
+.card p{font-size:12.8px;color:var(--text-dim);margin:0;line-height:1.65}
+.card .foot{
+  margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+  font-size:11.5px;color:var(--text-mute);padding-top:6px;border-top:1px dashed var(--line-soft);
+}
+.card .foot .hot{color:var(--brand-2)}
+
+/* 更新列表 */
+.update-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+.upd-item{
+  display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-soft);
+  align-items:flex-start;
+}
+.upd-item .t{
+  flex:none;font-size:11.5px;color:var(--accent);font-variant-numeric:tabular-nums;
+  width:52px;padding-top:2px;
+}
+.upd-item .c b{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.upd-item .c span{font-size:12.5px;color:var(--text-dim);display:block;line-height:1.6}
+.upd-item .c em{font-style:normal;color:var(--brand-2);font-size:11.5px;margin-left:6px}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+  padding:14px 15px;transition:.18s;display:block;
+}
+.cat:hover{border-color:var(--brand);background:var(--panel-2)}
+.cat b{font-size:14.5px;display:block;margin-bottom:4px}
+.cat span{font-size:12px;color:var(--text-mute);line-height:1.6;display:block}
+.cat .cnt{font-size:11px;color:var(--brand-2);margin-top:6px;display:block}
+
+/* 深度解析 */
+.article{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:26px 30px;
+}
+.article h3{
+  font-size:16.5px;margin:24px 0 10px;padding-left:12px;position:relative;
+}
+.article h3:first-of-type{margin-top:6px}
+.article h3::before{
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:2px;
+  background:var(--accent);
+}
+.article p{color:#c3cedb;font-size:14.3px}
+.article ul li{color:#c3cedb;font-size:14px}
+.article strong{color:var(--brand-2);font-weight:600}
+.article .compare{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 18px;
+}
+.article .compare div{
+  background:var(--panel-2);border:1px solid var(--line-soft);
+  border-radius:var(--radius-sm);padding:14px 16px;
+}
+.article .compare b{display:block;font-size:13.5px;margin-bottom:6px;color:var(--text)}
+.article .compare span{font-size:12.8px;color:var(--text-dim);line-height:1.7;display:block}
+
+/* 观看路径 */
+.steps{counter-reset:st;display:flex;flex-direction:column;gap:12px}
+.step{
+  display:flex;gap:16px;background:var(--panel);border:1px solid var(--line-soft);
+  border-radius:var(--radius-sm);padding:15px 18px;
+}
+.step::before{
+  counter-increment:st;content:counter(st,decimal-leading-zero);
+  flex:none;font-size:19px;font-weight:800;color:var(--brand);
+  font-variant-numeric:tabular-nums;line-height:1.2;
+}
+.step b{display:block;font-size:14.5px;margin-bottom:4px}
+.step span{font-size:13px;color:var(--text-dim);line-height:1.7;display:block}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:10px}
+details{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+  padding:0 18px;
+}
+details[open]{border-color:#3a4756;background:var(--panel-2)}
+summary{
+  list-style:none;cursor:pointer;padding:14px 0;font-size:14.5px;font-weight:600;
+  display:flex;justify-content:space-between;gap:14px;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";flex:none;color:var(--brand-2);font-size:19px;font-weight:400;line-height:1;
+}
+details[open] summary::after{content:"−"}
+summary:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px;border-radius:4px}
+details .ans{padding:0 0 15px;font-size:13.5px;color:var(--text-dim);line-height:1.8}
+
+/* 评论 */
+.cmt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmt{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+  padding:13px 15px;
+}
+.cmt .who{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.cmt .av{
+  width:26px;height:26px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:#0d1117;background:var(--accent);
+}
+.cmt .who b{font-size:13px}
+.cmt .who span{font-size:11px;color:var(--text-mute);margin-left:auto}
+.cmt p{font-size:13px;color:var(--text-dim);margin:0;line-height:1.7}
+.cmt .ref{color:var(--brand-2);font-size:12.5px}
+
+/* 资讯 */
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.news-item{
+  display:flex;gap:14px;background:var(--panel);border:1px solid var(--line-soft);
+  border-radius:var(--radius-sm);padding:12px;transition:.18s;
+}
+.news-item:hover{border-color:#3a4756}
+.news-item img{width:110px;height:78px;object-fit:cover;border-radius:8px;flex:none}
+.news-item b{font-size:14px;display:block;margin-bottom:5px;line-height:1.5}
+.news-item .date{font-size:11.5px;color:var(--accent);margin-bottom:4px;display:block}
+.news-item p{font-size:12.5px;color:var(--text-dim);margin:0;line-height:1.6}
+
+/* 相关推荐标签 */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:9px}
+.tag-cloud a{
+  font-size:13px;padding:7px 14px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line-soft);color:var(--text-dim);transition:.18s;
+}
+.tag-cloud a:hover{color:#fff;border-color:var(--brand);background:rgba(255,92,77,.14)}
+.tag-cloud a span{color:var(--text-mute);font-size:11px;margin-left:5px}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{
+  content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--brand),var(--accent-2),transparent);
+}
+.tl-item{position:relative;padding-bottom:18px}
+.tl-item::before{
+  content:"";position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--brand);
+}
+.tl-item .d{font-size:11.5px;color:var(--brand-2);letter-spacing:.5px}
+.tl-item b{display:block;font-size:14.5px;margin:2px 0 3px}
+.tl-item span{font-size:13px;color:var(--text-dim)}
+
+/* 品牌证言 */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quote{
+  background:linear-gradient(160deg,rgba(56,211,159,.08),rgba(21,27,35,.9));
+  border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;
+}
+.quote p{font-size:13.5px;color:#c3cedb;line-height:1.75;margin-bottom:12px}
+.quote .who{font-size:12px;color:var(--text-mute)}
+.quote .who b{color:var(--accent);font-weight:600}
+
+/* 无结果提示 */
+.no-result{
+  display:none;padding:16px;border:1px dashed var(--line);
+  border-radius:var(--radius-sm);color:var(--text-mute);font-size:13.5px;
+  background:var(--panel);
+}
+.no-result.show{display:block}
+
+/* ---------- 页尾 ---------- */
+.footer{
+  margin-top:30px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,#0f151d,#0a0e13);
+  padding:40px 0 26px;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
+.foot-brand .brand{margin-bottom:12px}
+.foot-brand p{font-size:13px;color:var(--text-mute);max-width:320px;line-height:1.8}
+.foot-col h5{font-size:13px;margin-bottom:10px;color:var(--text)}
+.foot-col a{display:block;font-size:12.8px;color:var(--text-mute);padding:3px 0}
+.foot-col a:hover{color:var(--brand-2)}
+.foot-bottom{
+  border-top:1px solid var(--line-soft);padding-top:18px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12px;color:var(--text-mute);
+}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:1100px){
+  .layout{grid-template-columns:170px minmax(0,1fr)}
+  .col-right{grid-column:1 / -1}
+  .col-right .side-sticky{position:static;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .col-right .panel + .panel{margin-top:0}
+  .grid-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px;padding-top:38px;padding-bottom:38px}
+  .hero-visual{max-width:620px}
+  .float-card{right:6px;bottom:-18px}
+  .nav{display:none}
+  .menu-btn{display:inline-flex}
+  .nav.open{
+    display:flex;position:absolute;top:var(--head-h);left:0;right:0;
+    background:var(--panel);border-bottom:1px solid var(--line);
+    flex-direction:column;padding:10px 16px;gap:2px;align-items:stretch;
+    box-shadow:var(--shadow);
+  }
+  .nav.open a{padding:10px 12px}
+}
+@media(max-width:740px){
+  :root{--notice-h:auto}
+  .notice{position:static;height:auto;padding:7px 0;font-size:12px}
+  .notice .wrap{flex-wrap:wrap;gap:6px}
+  .notice .ticker{white-space:normal}
+  .header{top:0}
+  .header .wrap{gap:10px;padding:0 14px}
+  .brand-text{font-size:16px}
+  .search input{width:90px}
+  .btn-ghost{display:none}
+  .wrap{padding:0 14px}
+  .layout{grid-template-columns:1fr;gap:20px;padding-top:22px}
+  .col-left{order:-1}
+  .col-left .side-sticky{position:static}
+  .col-left .panel{padding:12px}
+  .chan-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .chan-list a{white-space:nowrap;background:var(--panel-2);padding:6px 12px}
+  .chan-list .n{display:none}
+  .col-right .side-sticky{grid-template-columns:1fr}
+  .grid-cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card h3{font-size:13.5px}
+  .card p{font-size:12px}
+  .card .body{padding:10px 11px 12px}
+  .update-board{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .article{padding:18px 16px}
+  .article .compare{grid-template-columns:1fr}
+  .cmt-grid{grid-template-columns:1fr}
+  .news{grid-template-columns:1fr}
+  .news-item img{width:88px;height:66px}
+  .quotes{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .foot-brand{grid-column:1 / -1}
+  .sec-head h2{font-size:18px}
+  .step{padding:13px 14px;gap:12px}
+  .step::before{font-size:16px}
+  .hero-stats{gap:18px}
+  .float-card{position:static;margin-top:12px;display:inline-flex}
+}
+@media(max-width:400px){
+  .grid-cards{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- 吸顶公告条 -->
+<div class="notice" role="region" aria-label="站内更新公告">
+  <div class="wrap">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="tag">更新</span>
+    <div class="ticker"><strong>11 月 25 日新增 36 条免费片源</strong>：《雾港档案》第一季全 8 集上线、《长街灯影》更新至第 12 集、纪录片《河口之上》4K 修复版开放观看。</div>
+    <a href="#latest">查看全部更新 →</a>
+  </div>
+</div>
+
+<!-- 吸顶页头 -->
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="/#top" aria-label="在线看免费 首页">
+      <svg class="mark" viewBox="0 0 40 40" role="img" aria-label="在线看免费 标志">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff5c4d"/>
+            <stop offset="1" stop-color="#ffb03a"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="6" width="36" height="26" rx="7" fill="none" stroke="url(#lg)" stroke-width="2.4"/>
+        <path d="M17 14.5 L26 19.5 L17 24.5 Z" fill="url(#lg)"/>
+        <path d="M12 35 h16" stroke="#38d39f" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">在线看<em>免费</em></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="主题导航">
+      <a href="#overview">领域概览</a>
+      <a href="#featured">精选片源</a>
+      <a href="#latest">更新动态</a>
+      <a href="#category">分类入口</a>
+      <a href="#deep">深度解析</a>
+      <a href="#guide">观看指南</a>
+      <a href="#faq">常见问题</a>
+      <a href="#comments">用户评论</a>
+    </nav>
+    <div class="head-right">
+      <form class="search" role="search" onsubmit="return false;">
+        <input id="searchInput" type="search" placeholder="搜片名 / 类型" aria-label="站内搜索片名或类型">
+        <button type="button" id="searchBtn">搜索</button>
+      </form>
+      <button class="btn-ghost" type="button" id="favBtn">我的片单</button>
+      <button class="btn-ghost menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">免费观影 · 每日更新 · 无需注册</span>
+        <h1>在线看免费</h1>
+        <p class="lead">聚合可免费观看的剧集、纪录片、综艺与动画片源，标注清晰的分集进度、画质与来源说明，帮你判断一部片值不值得花时间，也告诉你先看哪一部。</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#featured">浏览精选免费片源</a>
+          <a class="btn-primary" href="#guide" style="background:linear-gradient(135deg,#38d39f,#4aa8ff);box-shadow:0 8px 22px rgba(56,211,159,.25)">看片顺序指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>1,286</b>在架免费片源</div>
+          <div><b>36</b>今日新增条目</div>
+          <div><b>9</b>个垂类频道</div>
+          <div><b>4K</b>最高可用画质</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="screen">
+          <img src="https://picsum.photos/seed/zaixian-mianfei-hero01/800/500" width="800" height="500" alt="免费剧集《雾港档案》第一季主视觉画面" loading="eager">
+          <div class="play" aria-hidden="true">
+            <span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <div class="screen-bar"><span>《雾港档案》第一季 · 第 1 集</span><span>1080P · 免费</span></div>
+        </div>
+        <div class="float-card"><b>+36</b><span>今日新增免费条目，含 8 部完整剧集</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="layout">
+
+      <!-- 左频道索引 -->
+      <aside class="col-left" aria-label="频道索引">
+        <div class="side-sticky">
+          <div class="panel">
+            <h4>频道索引</h4>
+            <ul class="chan-list">
+              <li><a href="#category">国产剧集<span class="n">286</span></a></li>
+              <li><a href="#category">海外剧集<span class="n">214</span></a></li>
+              <li><a href="#category">纪录片<span class="n">168</span></a></li>
+              <li><a href="#category">综艺节目<span class="n">132</span></a></li>
+              <li><a href="#category">动画番剧<span class="n">176</span></a></li>
+              <li><a href="#category">电影长片<span class="n">198</span></a></li>
+              <li><a href="#category">短剧微剧<span class="n">64</span></a></li>
+              <li><a href="#category">公开课<span class="n">48</span></a></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>按画质筛选</h4>
+            <ul class="chan-list">
+              <li><a href="#featured">4K 修复版<span class="n">22</span></a></li>
+              <li><a href="#featured">1080P 高清<span class="n">640</span></a></li>
+              <li><a href="#featured">720P 流畅<span class="n">624</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 中间主内容 -->
+      <div class="col-main">
+
+        <!-- 1. 领域概览 -->
+        <section class="section" id="overview">
+          <div class="sec-head">
+            <h2>免费观影领域概览</h2>
+            <span class="sub">这个领域包含哪些方向，现在有什么值得看</span>
+          </div>
+          <div class="overview">
+            <p>“在线看免费”指向的是一个具体的内容场景：观众希望在不付费订阅的前提下，找到能完整看完的剧集、电影、纪录片或综艺。它并不是单一品类，而是由几条差别很大的内容线组成——<span class="hl">国产剧集</span>以都市、悬疑、古装为主，更新节奏通常是每周 2 至 4 集；<span class="hl">海外剧集</span>多为引进或合拍作品，分集长度在 40 至 60 分钟；<span class="hl">纪录片</span>偏向自然、人文与城市观察，适合单独成片观看，不依赖追更。</p>
+            <p>另外两条常被忽略的线是<span class="hl">动画番剧</span>和<span class="hl">短剧微剧</span>。前者单集 24 分钟左右，季播结构清晰，适合集中补完；后者单集 5 至 10 分钟，节奏极快，适合碎片时间。综艺与公开课则属于“陪伴型”内容，观众对完整剧情的依赖较低，更看重话题度与信息密度。</p>
+            <p>当下值得关注的具体变化有三点：一是 4K 修复版老片陆续开放，画质提升明显；二是免费片源开始标注来源与授权说明，观众可以据此判断稳定性；三是短剧数量增长快，但完成度参差，需要具体判断。理解这几条线的差异，比单纯堆片单更有用。</p>
+          </div>
+        </section>
+
+        <!-- 2. 精选内容推荐 -->
+        <section class="section" id="featured">
+          <div class="sec-head">
+            <h2>精选免费片源推荐</h2>
+            <a class="link" href="#latest">查看今日新增 →</a>
+          </div>
+          <div class="grid-cards" id="cardGrid">
+
+            <article class="card" data-key="雾港档案 悬疑 国产剧集">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/wugang-dangan12/400/300" width="400" height="300" alt="悬疑剧《雾港档案》第一季封面" loading="lazy">
+                <span class="badge">国产剧集</span>
+                <span class="score">8.7</span>
+              </div>
+              <div class="body">
+                <h3>雾港档案</h3>
+                <div class="meta"><span class="chip">悬疑</span><span class="chip">双线叙事</span><span class="chip">全 8 集</span></div>
+                <p>以港口旧案重启为主线，前两集用档案室录音带铺开时间线，第 5 集后节奏明显加快。适合喜欢慢热推理、能接受大量对话的观众。</p>
+                <div class="foot"><span>11-25 更新全集</span><span class="hot">热度 96</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="长街灯影 都市 国产剧集">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/changjie-dengying08/400/300" width="400" height="300" alt="都市剧《长街灯影》剧照" loading="lazy">
+                <span class="badge">国产剧集</span>
+                <span class="score">8.2</span>
+              </div>
+              <div class="body">
+                <h3>长街灯影</h3>
+                <div class="meta"><span class="chip">都市</span><span class="chip">群像</span><span class="chip">更新至 12 集</span></div>
+                <p>一条老街上的六户人家，用四季变化串起邻里关系。台词密度高，生活细节扎实，适合想找贴近日常、不靠强冲突推动的剧。</p>
+                <div class="foot"><span>11-25 更新第 12 集</span><span class="hot">热度 88</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="河口之上 纪录片 自然">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/hekou-zhishang04/400/300" width="400" height="300" alt="纪录片《河口之上》湿地航拍画面" loading="lazy">
+                <span class="badge">纪录片</span>
+                <span class="score">9.1</span>
+              </div>
+              <div class="body">
+                <h3>河口之上</h3>
+                <div class="meta"><span class="chip">自然</span><span class="chip">4K 修复</span><span class="chip">全 6 集</span></div>
+                <p>沿入海口记录湿地四季与候鸟迁徙，第 3 集潮汐段落用长镜头完成。单集 45 分钟，适合独立观看，不必按顺序。</p>
+                <div class="foot"><span>11-24 上线 4K 版</span><span class="hot">热度 84</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="夜班电台 悬疑 短剧">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/yeban-diantai21/400/300" width="400" height="300" alt="短剧《夜班电台》深夜直播间场景" loading="lazy">
+                <span class="badge">短剧微剧</span>
+                <span class="score">7.9</span>
+              </div>
+              <div class="body">
+                <h3>夜班电台</h3>
+                <div class="meta"><span class="chip">悬疑</span><span class="chip">单集 8 分钟</span><span class="chip">全 24 集</span></div>
+                <p>深夜电台主持人接到匿名来电，每集一个独立故事，最后三集收束主线。通勤时间可看，但建议按集序观看以免漏掉伏笔。</p>
+                <div class="foot"><span>11-23 完结</span><span class="hot">热度 81</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="山间食记 综艺 美食">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/shanjian-shiji15/400/300" width="400" height="300" alt="美食综艺《山间食记》录制现场" loading="lazy">
+                <span class="badge">综艺节目</span>
+                <span class="score">8.5</span>
+              </div>
+              <div class="body">
+                <h3>山间食记</h3>
+                <div class="meta"><span class="chip">美食</span><span class="chip">慢综艺</span><span class="chip">更新至 9 期</span></div>
+                <p>三位常驻嘉宾在山村经营小食堂，每期请一位当地手艺人。看点在食材处理与聊天节奏，适合当作背景音，也能单独看某期。</p>
+                <div class="foot"><span>11-25 更新第 9 期</span><span class="hot">热度 79</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="星轨少年 动画 番剧">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/xinggui-shaonian33/400/300" width="400" height="300" alt="动画番剧《星轨少年》主视觉" loading="lazy">
+                <span class="badge">动画番剧</span>
+                <span class="score">8.8</span>
+              </div>
+              <div class="body">
+                <h3>星轨少年</h3>
+                <div class="meta"><span class="chip">科幻</span><span class="chip">季播</span><span class="chip">第二季 12 集</span></div>
+                <p>围绕少年天文社展开的科幻成长故事，第二季制作水准较第一季提升明显。单集 24 分钟，建议从第一季第 1 集起按顺序看。</p>
+                <div class="foot"><span>11-22 更新第 10 集</span><span class="hot">热度 86</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="旧城书店 电影 文艺">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/jiucheng-shudian07/400/300" width="400" height="300" alt="电影《旧城书店》街景剧照" loading="lazy">
+                <span class="badge">电影长片</span>
+                <span class="score">8.0</span>
+              </div>
+              <div class="body">
+                <h3>旧城书店</h3>
+                <div class="meta"><span class="chip">文艺</span><span class="chip">112 分钟</span><span class="chip">1080P</span></div>
+                <p>一家即将关门的旧书店与三代读者的故事，节奏偏慢，对白克制。适合整段观看，不建议分段，结尾 20 分钟是情绪落点。</p>
+                <div class="foot"><span>11-20 上线</span><span class="hot">热度 72</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="海岸线以北 海外剧集 剧情">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/haianxian-yibei19/400/300" width="400" height="300" alt="海外剧集《海岸线以北》海岸场景" loading="lazy">
+                <span class="badge">海外剧集</span>
+                <span class="score">8.4</span>
+              </div>
+              <div class="body">
+                <h3>海岸线以北</h3>
+                <div class="meta"><span class="chip">剧情</span><span class="chip">中文字幕</span><span class="chip">全 10 集</span></div>
+                <p>小镇渔业衰退背景下的家庭剧，第一集信息量较大，建议先看人物关系图再看正片。字幕版本已更新至完整校对版。</p>
+                <div class="foot"><span>11-18 全集中字</span><span class="hot">热度 76</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="一平方公里 纪录片 城市">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/yipingfang-gongli26/400/300" width="400" height="300" alt="城市纪录片《一平方公里》街巷航拍" loading="lazy">
+                <span class="badge">纪录片</span>
+                <span class="score">8.6</span>
+              </div>
+              <div class="body">
+                <h3>一平方公里</h3>
+                <div class="meta"><span class="chip">城市观察</span><span class="chip">全 5 集</span><span class="chip">720P</span></div>
+                <p>聚焦同一街区里不同职业的一天，每集 30 分钟，用固定机位记录。适合对城市生活、社会观察感兴趣的人，单集独立性强。</p>
+                <div class="foot"><span>11-15 上线</span><span class="hot">热度 68</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="纸鸢计划 国产剧集 古装">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/zhiyuan-jihua41/400/300" width="400" height="300" alt="古装剧《纸鸢计划》服饰特写" loading="lazy">
+                <span class="badge">国产剧集</span>
+                <span class="score">7.7</span>
+              </div>
+              <div class="body">
+                <h3>纸鸢计划</h3>
+                <div class="meta"><span class="chip">古装</span><span class="chip">轻喜剧</span><span class="chip">更新至 6 集</span></div>
+                <p>以古代手工业为背景的轻喜剧，服化道考究，前几集以铺垫为主。适合喜欢轻松氛围、不在意强情节推进的观众。</p>
+                <div class="foot"><span>11-24 更新第 6 集</span><span class="hot">热度 64</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="微分课堂 公开课 知识">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/weifen-ketang52/400/300" width="400" height="300" alt="公开课《微分课堂》板书讲解画面" loading="lazy">
+                <span class="badge">公开课</span>
+                <span class="score">9.0</span>
+              </div>
+              <div class="body">
+                <h3>微分课堂</h3>
+                <div class="meta"><span class="chip">数学</span><span class="chip">全 20 讲</span><span class="chip">免费</span></div>
+                <p>从极限到导数的系统讲解，每讲 20 分钟，配套讲义可下载。适合准备考试或想补基础的人，建议按讲次顺序学习。</p>
+                <div class="foot"><span>11-12 全讲上线</span><span class="hot">热度 61</span></div>
+              </div>
+            </article>
+
+            <article class="card" data-key="回声证词 悬疑 电影">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/huisheng-zhengci29/400/300" width="400" height="300" alt="悬疑电影《回声证词》审讯室场景" loading="lazy">
+                <span class="badge">电影长片</span>
+                <span class="score">8.3</span>
+              </div>
+              <div class="body">
+                <h3>回声证词</h3>
+                <div class="meta"><span class="chip">悬疑</span><span class="chip">98 分钟</span><span class="chip">4K</span></div>
+                <p>全程发生在审讯室内的单场景电影，靠对白与录音回放推进。信息密度大，建议一次看完，中途暂停容易丢线索。</p>
+                <div class="foot"><span>11-11 4K 上线</span><span class="hot">热度 83</span></div>
+              </div>
+            </article>
+
+          </div>
+          <div class="no-result" id="noResult">没有找到匹配的片源，试试输入“悬疑”“纪录片”或具体片名，例如“雾港档案”。</div>
+        </section>
+
+        <!-- 3. 最新更新 -->
+        <section class="section" id="latest">
+          <div class="sec-head">
+            <h2>最新更新与热播动态</h2>
+            <span class="sub">截至 2026-11-25 的条目变化</span>
+          </div>
+          <div class="update-board">
+            <div class="upd-item"><span class="t">今天 09:30</span><div class="c"><b>雾港档案 第一季</b><span>全 8 集一次上线，1080P 版本同步开放<em>新增</em></span></div></div>
+            <div class="upd-item"><span class="t">今天 08:10</span><div class="c"><b>长街灯影</b><span>第 12 集已上线，本季共 24 集，每周二、四更新</span></div></div>
+            <div class="upd-item"><span class="t">今天 07:40</span><div class="c"><b>山间食记</b><span>第 9 期上线，本期到访手艺人做竹编<em>更新</em></span></div></div>
+            <div class="upd-item"><span class="t">昨天 21:10</span><div class="c"><b>河口之上</b><span>4K 修复版全部 6 集开放，替换原 720P 片源</span></div></div>
+            <div class="upd-item"><span class="t">昨天 18:25</span><div class="c"><b>夜班电台</b><span>最后三集收束主线，全 24 集完结可连续观看</span></div></div>
+            <div class="upd-item"><span class="t">昨天 15:00</span><div class="c"><b>星轨少年 第二季</b><span>第 10 集上线，本季剩余 2 集<em>追更</em></span></div></div>
+            <div class="upd-item"><span class="t">11-23 20:15</span><div class="c"><b>海岸线以北</b><span>中文字幕完整校对版发布，修正前 4 集时间轴</span></div></div>
+            <div class="upd-item"><span class="t">11-22 11:30</span><div class="c"><b>纸鸢计划</b><span>第 6 集上线，剧集调整为每周一集</span></div></div>
+            <div class="upd-item"><span class="t">11-20 19:00</span><div class="c"><b>旧城书店</b><span>正片上架，提供 1080P 与 720P 两档画质</span></div></div>
+            <div class="upd-item"><span class="t">11-18 10:20</span><div class="c"><b>回声证词</b><span>4K 版本上线，同时补充导演访谈短片</span></div></div>
+            <div class="upd-item"><span class="t">11-15 16:45</span><div class="c"><b>一平方公里</b><span>全 5 集上线，第 5 集为街区夜间实录</span></div></div>
+            <div class="upd-item"><span class="t">11-12 09:00</span><div class="c"><b>微分课堂</b><span>第 20 讲上线，配套讲义同步可下载</span></div></div>
+          </div>
+        </section>
+
+        <!-- 4. 分类入口 -->
+        <section class="section" id="category">
+          <div class="sec-head">
+            <h2>按类型找片</h2>
+            <span class="sub">八个常用分类，对应你实际会搜的词</span>
+          </div>
+          <div class="cat-grid">
+            <a class="cat" href="#featured"><b>悬疑推理</b><span>双线叙事、单场景审讯、档案重启类剧集与电影</span><span class="cnt">86 部可看</span></a>
+            <a class="cat" href="#featured"><b>都市生活</b><span>群像、家庭、职场，节奏偏日常的国产剧</span><span class="cnt">112 部可看</span></a>
+            <a class="cat" href="#featured"><b>自然纪录片</b><span>湿地、海洋、山地题材，多为 4K 修复</span><span class="cnt">68 部可看</span></a>
+            <a class="cat" href="#featured"><b>慢综艺</b><span>美食、手艺、旅行，适合背景播放</span><span class="cnt">54 部可看</span></a>
+            <a class="cat" href="#featured"><b>科幻动画</b><span>季播番剧，单集 24 分钟，按季补完</span><span class="cnt">73 部可看</span></a>
+            <a class="cat" href="#featured"><b>短剧微剧</b><span>单集 5 至 10 分钟，通勤可看</span><span class="cnt">64 部可看</span></a>
+            <a class="cat" href="#featured"><b>古装轻喜</b><span>服化道考究、冲突温和的古装剧</span><span class="cnt">41 部可看</span></a>
+            <a class="cat" href="#featured"><b>公开课</b><span>数学、物理、写作等系统课程</span><span class="cnt">48 门可看</span></a>
+          </div>
+        </section>
+
+        <!-- 5. 深度解析 -->
+        <section class="section" id="deep">
+          <div class="sec-head">
+            <h2>深度解析：免费片源怎么挑、怎么看</h2>
+            <span class="sub">从类型差异到判断维度</span>
+          </div>
+          <div class="article">
+            <h3>一、剧集、纪录片、短剧的观看逻辑完全不同</h3>
+            <p>很多人把“在线看免费”当成一个统一入口，但不同类型的消费方式差别很大。<strong>国产剧集</strong>依赖连续性，前两集通常在铺人物关系，第 3 集之后才进入主线，因此判断一部剧好不好，看第 3 集比看第 1 集更准。<strong>纪录片</strong>则相反，单集往往独立成篇，可以先挑自己感兴趣的主题，比如湿地、城市街区或手艺传承，不必从第一集开始。</p>
+            <p><strong>短剧微剧</strong>的结构最特殊：单集 5 至 10 分钟，前 30 秒必须给出钩子，所以它的“好看”集中在节奏，而不是人物深度。看短剧时，如果前三集都没有让你想继续，基本可以判断整部风格一致，不必再等。</p>
+            <div class="compare">
+              <div><b>连续性内容（剧集 / 番剧）</b><span>建议按集序观看，前 3 集为判断窗口；中途跳集容易丢失伏笔，尤其是双线叙事和群像结构。</span></div>
+              <div><b>独立性内容（纪录片 / 公开课）</b><span>可按主题挑集，单集完成度高；适合先看评价最高的一集，再决定是否补完整个系列。</span></div>
+            </div>
+
+            <h3>二、判断一个免费片源值不值得投入时间</h3>
+            <p>免费不等于低质，但确实需要多看一眼。可以按四个维度快速判断：</p>
+            <ul>
+              <li><strong>完整度</strong>：是全集上线还是更新中？全 8 集一次上线的条目，适合连续观看；每周更新的条目，要确认自己能否跟上节奏。</li>
+              <li><strong>画质与版本</strong>：4K 修复版和原 720P 在自然纪录片里差别最明显；剧情片则更看字幕校对质量。</li>
+              <li><strong>字幕与配音</strong>：海外剧集优先看是否标注“中文字幕完整校对版”，未校对的版本常有时间轴错位。</li>
+              <li><strong>单集时长</strong>：40 分钟以上适合整段观看，20 分钟以下适合碎片时间，混着看容易断情绪。</li>
+            </ul>
+
+            <h3>三、同类条目怎么比较</h3>
+            <p>以悬疑类为例，《雾港档案》走的是档案重启加双线叙事，信息靠录音带和旧卷宗释放，节奏慢但线索密；《回声证词》则是单场景审讯室，全靠对白推进，98 分钟一气呵成。前者适合分集看，后者必须一次看完。再比如纪录片，《河口之上》是自然题材的四季记录，《一平方公里》是城市街区的固定机位观察，前者看画面，后者看人物。</p>
+            <p>比较时不要只看评分。评分反映的是整体满意度，但你的时间预算、观看场景（通勤、睡前、周末整段）才是决定因素。一部 8.0 分的 112 分钟电影，如果只能分五次看，体验会明显下降；一部 7.7 分的轻喜剧，反而更适合零散时间。</p>
+
+            <h3>四、更新节奏与追更策略</h3>
+            <p>目前多数国产剧集采用每周 2 至 4 集的更新方式，《长街灯影》是每周二、四各一集，《纸鸢计划》调整为每周一集。追更的核心问题是“能不能记住上一集”。如果间隔超过 5 天，建议在下一集上线前快速回看上一集最后 10 分钟。</p>
+            <p>番剧的季播结构更清晰，《星轨少年》第二季共 12 集，剩余 2 集时适合一次性补完前面内容。纪录片和公开课几乎没有追更压力，可以随时插入。</p>
+
+            <h3>五、免费片源的稳定性与来源说明</h3>
+            <p>免费片源的可用时长并不统一。标注了来源与授权说明的条目，通常能稳定保留较长时间；未标注的条目可能随时下架。实际做法是：看到想看的条目，先确认是否已完结、是否标注版本，再决定是否加入片单。对于更新中的剧集，优先选择已上线集数较多的条目，避免看到一半中断。</p>
+            <p>另外，4K 修复版通常是替换原片源，而不是新增条目。发现画质突然提升，多半是修复版上线，不必重复收藏。</p>
+          </div>
+        </section>
+
+        <!-- 6. 观看指南 -->
+        <section class="section" id="guide">
+          <div class="sec-head">
+            <h2>免费观影路径指南</h2>
+            <span class="sub">先看什么、怎么判断、如何比较</span>
+          </div>
+          <div class="steps">
+            <div class="step"><div><b>先按场景定类型</b><span>整段空闲优先选电影长片或纪录片单集；通勤和碎片时间选短剧微剧或番剧。场景决定类型，比按评分排序更有效。</span></div></div>
+            <div class="step"><div><b>用前 3 集做判断窗口</b><span>剧集看到第 3 集再决定是否继续；短剧看到第 3 集即可定性；纪录片可先看评分最高的一集。</span></div></div>
+            <div class="step"><div><b>确认完整度与版本</b><span>优先选择全集合集或已上线集数较多的条目；海外剧集确认字幕校对版本，纪录片确认是否 4K 修复。</span></div></div>
+            <div class="step"><div><b>比较同类条目的差异点</b><span>同类型里挑两个最想看的，比较单集时长、叙事结构和更新状态，选更匹配当前时间预算的那一部。</span></div></div>
+            <div class="step"><div><b>加入片单并跟踪更新</b><span>更新中的条目加入片单，留意每周更新日；已完结的条目可一次性安排，避免反复切换。</span></div></div>
+          </div>
+        </section>
+
+        <!-- 7. FAQ -->
+        <section class="section" id="faq">
+          <div class="sec-head">
+            <h2>常见问题</h2>
+            <span class="sub">关于免费片源与观看判断</span>
+          </div>
+          <div class="faq">
+            <details><summary>免费剧集一般多久更新一次？</summary><div class="ans">国产剧集多为每周 2 至 4 集，例如《长街灯影》每周二、四各更新一集；《纸鸢计划》调整为每周一集。番剧通常每周固定一天更新一集，季播共 12 集左右。纪录片和公开课多为一次性全上线，不涉及追更。</div></details>
+            <details><summary>《雾港档案》和《回声证词》有什么区别？</summary><div class="ans">两者都是悬疑，但结构不同。《雾港档案》是 8 集剧集，采用档案重启与双线叙事，信息分散在各集，适合分次观看；《回声证词》是 98 分钟单场景电影，靠对白和录音回放推进，必须一次看完，中途暂停容易丢线索。</div></details>
+            <details><summary>第一次看免费纪录片，从哪一部开始比较好？</summary><div class="ans">建议从《河口之上》第 3 集开始，潮汐段落画面最完整，单集独立性强。如果更关注人物和城市生活，可以先看《一平方公里》第 1 集，单集 30 分钟，门槛低。两部都不需要按顺序观看。</div></details>
+            <details><summary>免费片源的画质怎么判断？</summary><div class="ans">优先看是否标注“4K 修复版”或“1080P”。自然纪录片对画质最敏感，修复版提升明显；剧情片更看字幕校对，海外剧集建议选择标注“中文字幕完整校对版”的条目，避免时间轴错位。</div></details>
+            <details><summary>短剧和常规剧集的评判标准一样吗？</summary><div class="ans">不一样。短剧单集 5 至 10 分钟，评判重点是节奏和前 30 秒的钩子，人物深度通常让位于效率；常规剧集看的是前 3 集能否建立人物关系与主线动力。用剧集的标准评价短剧，容易得出偏低的结论。</div></details>
+            <details><summary>更新中的剧集看到一半停更了怎么办？</summary><div class="ans">先确认是否为版本替换，例如 4K 修复版上线时原片源会短暂下线。若确认停更，可优先转向同类型已完结条目，例如悬疑类可看《夜班电台》全 24 集，或《回声证词》这类单片电影，避免长时间等待。</div></details>
+          </div>
+        </section>
+
+        <!-- 8. 用户评论 -->
+        <section class="section" id="comments">
+          <div class="sec-head">
+            <h2>用户评论</h2>
+            <span class="sub">来自片单与讨论区的真实反馈</span>
+          </div>
+          <div class="cmt-grid">
+            <div class="cmt"><div class="who"><span class="av" style="background:#38d39f">林</span><b>林间有雾</b><span>11-25</span></div><p><span class="ref">《雾港档案》</span>第 5 集开始才真正好看，前四集我差点弃了，建议新观众至少看到第 5 集再判断。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#4aa8ff">周</span><b>周末补片人</b><span>11-25</span></div><p><span class="ref">《回声证词》</span>98 分钟一口气看完，中途接了电话回来就有点接不上，确实不能分段。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#ffb03a">陈</span><b>陈小满</b><span>11-24</span></div><p><span class="ref">《河口之上》</span>4K 版和原来的 720P 差距很大，湿地那段值得单独看一遍。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#ff5c4d">何</span><b>何止于此</b><span>11-24</span></div><p><span class="ref">《长街灯影》</span>台词太密，适合安静看，我一般都是晚上一次看两集。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#38d39f">沈</span><b>沈三白</b><span>11-23</span></div><p><span class="ref">《夜班电台》</span>单集 8 分钟，通勤正好看完两集，最后三集收主线收得还行。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#4aa8ff">苏</span><b>苏木</b><span>11-23</span></div><p><span class="ref">《山间食记》</span>第 9 期竹编那段不错，但整体节奏比前几期慢了一点，见仁见智。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#ffb03a">郑</span><b>郑在追更</b><span>11-22</span></div><p><span class="ref">《星轨少年》</span>第二季制作确实比第一季好，建议新观众还是从第一季第 1 集开始。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#ff5c4d">吴</span><b>吴不言</b><span>11-22</span></div><p><span class="ref">《旧城书店》</span>节奏是真的慢，但结尾 20 分钟收得好，适合整段看。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#38d39f">许</span><b>许一半</b><span>11-21</span></div><p><span class="ref">《海岸线以北》</span>第一集信息量太大，我先看人物关系再看正片，体验好很多。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#4aa8ff">马</span><b>马路边边</b><span>11-21</span></div><p><span class="ref">《一平方公里》</span>固定机位记录挺有意思，第 5 集夜间实录最好看。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#ffb03a">高</span><b>高个儿看片</b><span>11-20</span></div><p><span class="ref">《纸鸢计划》</span>服化道考究，但前几集铺垫太多，改成每周一集之后我有点跟不上了。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#ff5c4d">罗</span><b>罗小七</b><span>11-20</span></div><p><span class="ref">《微分课堂》</span>讲义能下载这点很实用，第 12 讲的例题讲得最清楚。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#38d39f">谢</span><b>谢停云</b><span>11-19</span></div><p>悬疑类里我更推荐单场景那部，剧集要追更，追着追着容易断情绪。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#4aa8ff">白</span><b>白露为霜</b><span>11-19</span></div><p><span class="ref">《长街灯影》</span>群像写得好，六户人家每条线都立住了，就是更新太慢。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#ffb03a">曾</span><b>曾看过</b><span>11-18</span></div><p><span class="ref">《河口之上》</span>候鸟迁徙那集我看了两遍，画面确实值。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#ff5c4d">钟</span><b>钟摆效应</b><span>11-18</span></div><p><span class="ref">《雾港档案》</span>录音带那条线很扎实，就是第 2 集有点拖，整体可以打 8 分以上。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#38d39f">钱</span><b>钱塘旧事</b><span>11-17</span></div><p><span class="ref">《一平方公里》</span>城市观察类里算完成度高的，单集独立，随时能插入看。</p></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#4aa8ff">汤</span><b>汤圆圆</b><span>11-17</span></div><p>短剧我一般前三集没感觉就不看了，节奏不对的话后面也不会变。</p></div>
+          </div>
+        </section>
+
+        <!-- 9. 相关资讯 -->
+        <section class="section" id="news">
+          <div class="sec-head">
+            <h2>相关资讯</h2>
+            <span class="sub">片源上线、版本调整与社区讨论</span>
+          </div>
+          <div class="news">
+            <a class="news-item" href="#news"><img src="https://picsum.photos/seed/zixun-wugang11/600/400" width="600" height="400" alt="《雾港档案》第一季上线公告配图" loading="lazy"><div><span class="date">2026-11-25</span><b>《雾港档案》第一季全 8 集上线</b><p>1080P 版本同步开放，档案重启线与录音带回放构成双线结构，是本季度悬疑类新增重点条目。</p></div></a>
+            <a class="news-item" href="#news"><img src="https://picsum.photos/seed/zixun-hekou14/600/400" width="600" height="400" alt="《河口之上》4K 修复版湿地画面" loading="lazy"><div><span class="date">2026-11-24</span><b>《河口之上》4K 修复版替换原片源</b><p>全部 6 集完成修复，原 720P 版本下线，潮汐与候鸟段落画质提升最明显。</p></div></a>
+            <a class="news-item" href="#news"><img src="https://picsum.photos/seed/zixun-changjie06/600/400" width="600" height="400" alt="《长街灯影》更新节奏调整说明配图" loading="lazy"><div><span class="date">2026-11-23</span><b>《长街灯影》更新节奏改为每周二、四</b><p>第 12 集上线后调整排期，本季共 24 集，群像线索逐步收束，观众需重新安排追更时间。</p></div></a>
+            <a class="news-item" href="#news"><img src="https://picsum.photos/seed/zixun-duanju17/600/400" width="600" height="400" alt="短剧数量增长相关讨论配图" loading="lazy"><div><span class="date">2026-11-21</span><b>短剧条目数量本月增长明显</b><p>新上架短剧 26 部，单集 5 至 10 分钟为主，完成度差异较大，观众开始关注前三集判断法。</p></div></a>
+            <a class="news-item" href="#news"><img src="https://picsum.photos/seed/zixun-zimu09/600/400" width="600" height="400" alt="海外剧集中文字幕校对版发布配图" loading="lazy"><div><span class="date">2026-11-18</span><b>《海岸线以北》中文字幕完整校对版发布</b><p>修正前 4 集时间轴与专有名词，海外剧集观看体验提升，建议优先选择标注校对版的条目。</p></div></a>
+            <a class="news-item" href="#news"><img src="https://picsum.photos/seed/zixun-huifang03/600/400" width="600" height="400" alt="《回声证词》导演访谈短片上线配图" loading="lazy"><div><span class="date">2026-11-11</span><b>《回声证词》4K 版与导演访谈同步上线</b><p>单场景审讯室结构引发讨论，访谈短片补充了录音回放线的设计思路，可作为观影后延伸内容。</p></div></a>
+          </div>
+        </section>
+
+        <!-- 10. 相关推荐 -->
+        <section class="section" id="related">
+          <div class="sec-head">
+            <h2>延伸方向与相关推荐</h2>
+            <span class="sub">从已看条目出发的下一站</span>
+          </div>
+          <div class="tag-cloud">
+            <a href="#featured">单场景悬疑电影<span>4 部</span></a>
+            <a href="#featured">档案重启类剧集<span>7 部</span></a>
+            <a href="#featured">湿地与候鸟纪录片<span>5 部</span></a>
+            <a href="#featured">城市固定机位观察<span>6 部</span></a>
+            <a href="#featured">慢综艺美食篇<span>9 部</span></a>
+            <a href="#featured">季播科幻番剧<span>11 部</span></a>
+            <a href="#featured">通勤短剧合集<span>15 部</span></a>
+            <a href="#featured">数学公开课系列<span>3 门</span></a>
+          </div>
+        </section>
+
+        <!-- 11. 补充板块：时间线 -->
+        <section class="section" id="timeline">
+          <div class="sec-head">
+            <h2>近期条目时间线</h2>
+            <span class="sub">11 月以来的关键上线节点</span>
+          </div>
+          <div class="timeline">
+            <div class="tl-item"><span class="d">2026-11-25</span><b>《雾港档案》第一季全 8 集上线</b><span>悬疑类新增完整剧集，1080P 版本同步开放。</span></div>
+            <div class="tl-item"><span class="d">2026-11-24</span><b>《河口之上》4K 修复版替换原片源</b><span>自然纪录片画质升级，原 720P 版本下线。</span></div>
+            <div class="tl-item"><span class="d">2026-11-23</span><b>《夜班电台》全 24 集完结</b><span>短剧主线收束，最后三集可连续观看。</span></div>
+            <div class="tl-item"><span class="d">2026-11-22</span><b>《星轨少年》第二季更新第 10 集</b><span>季播番剧剩余 2 集，适合计划补完。</span></div>
+            <div class="tl-item"><span class="d">2026-11-20</span><b>《旧城书店》正片上架</b><span>提供 1080P 与 720P 两档画质，112 分钟单片。</span></div>
+            <div class="tl-item"><span class="d">2026-11-18</span><b>《海岸线以北》中文字幕校对版发布</b><span>修正前 4 集时间轴，海外剧集观看体验提升。</span></div>
+            <div class="tl-item"><span class="d">2026-11-12</span><b>《微分课堂》第 20 讲上线</b><span>公开课全讲完成，配套讲义同步可下载。</span></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 右侧辅助栏 -->
+      <aside class="col-right" aria-label="热榜与更新流">
+        <div class="side-sticky">
+          <div class="panel">
+            <h4>今日热榜</h4>
+            <ol class="rank-list">
+              <li><a href="#featured">雾港档案</a><span class="h">96</span></li>
+              <li><a href="#featured">长街灯影</a><span class="h">88</span></li>
+              <li><a href="#featured">星轨少年 第二季</a><span class="h">86</span></li>
+              <li><a href="#featured">河口之上</a><span class="h">84</span></li>
+              <li><a href="#featured">回声证词</a><span class="h">83</span></li>
+              <li><a href="#featured">夜班电台</a><span class="h">81</span></li>
+              <li><a href="#featured">山间食记</a><span class="h">79</span></li>
+              <li><a href="#featured">海岸线以北</a><span class="h">76</span></li>
+            </ol>
+          </div>
+          <div class="panel">
+            <h4>最新更新</h4>
+            <ul class="upd-list">
+              <li><b>雾港档案 全 8 集</b><span>今天 09:30</span></li>
+              <li><b>长街灯影 第 12 集</b><span>今天 08:10</span></li>
+              <li><b>山间食记 第 9 期</b><span>今天 07:40</span></li>
+              <li><b>河口之上 4K 版</b><span>昨天 21:10</span></li>
+              <li><b>夜班电台 全 24 集</b><span>昨天 18:25</span></li>
+              <li><b>星轨少年 第 10 集</b><span>昨天 15:00</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h4>片单提示</h4>
+            <p style="font-size:12.5px;color:var(--text-dim);margin:0">更新中的条目会标注下一次更新日；已完结条目显示“全 X 集”，可据此判断能否一次看完。</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- 品牌证言 -->
+  <section class="section wrap" style="margin-top:8px">
+    <div class="sec-head">
+      <h2>观众怎么说</h2>
+      <span class="sub">关于判断与选择</span>
+    </div>
+    <div class="quotes">
+      <div class="quote"><p>“以前是看到评分高就点开，现在会先看单集时长和更新状态。免费片源里，能不能一次看完比分数重要得多。”</p><div class="who"><b>林间有雾</b> · 使用 2 年</div></div>
+      <div class="quote"><p>“短剧和剧集的评判标准真的不一样。用剧集的标准看短剧，会觉得都很浅；换成看节奏，反而能找到不少能看的。”</p><div class="who"><b>汤圆圆</b> · 短剧常看用户</div></div>
+      <div class="quote"><p>“纪录片我基本按主题挑，不按顺序。4K 修复版上线后，湿地和候鸟那几集值得重新看一遍。”</p><div class="who"><b>陈小满</b> · 纪录片爱好者</div></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 页尾 -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/#top" aria-label="在线看免费 首页">
+          <svg class="mark" viewBox="0 0 40 40" role="img" aria-label="在线看免费 标志">
+            <defs>
+              <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff5c4d"/>
+                <stop offset="1" stop-color="#ffb03a"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="6" width="36" height="26" rx="7" fill="none" stroke="url(#lg2)" stroke-width="2.4"/>
+            <path d="M17 14.5 L26 19.5 L17 24.5 Z" fill="url(#lg2)"/>
+            <path d="M12 35 h16" stroke="#38d39f" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text">在线看<em>免费</em></span>
+        </a>
+        <p>聚合可免费观看的剧集、纪录片、综艺与动画片源，标注分集进度、画质与版本说明，帮助观众按场景与时间预算选择内容。</p>
+      </div>
+      <div class="foot-col">
+        <h5>内容频道</h5>
+        <a href="#category">国产剧集</a>
+        <a href="#category">海外剧集</a>
+        <a href="#category">纪录片</a>
+        <a href="#category">综艺节目</a>
+        <a href="#category">动画番剧</a>
+      </div>
+      <div class="foot-col">
+        <h5>发现与判断</h5>
+        <a href="#featured">精选片源</a>
+        <a href="#latest">更新动态</a>
+        <a href="#deep">深度解析</a>
+        <a href="#guide">观看指南</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h5>社区</h5>
+        <a href="#comments">用户评论</a>
+        <a href="#news">相关资讯</a>
+        <a href="#timeline">条目时间线</a>
+        <a href="#related">延伸方向</a>
+        <a href="#top">返回顶部</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 在线看免费 · 内容条目与评分为示例展示，片源状态以站内标注为准</span>
+      <span>数据更新于 2026-11-25 · 站内所有栏目均为页内锚点</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  if(menuBtn && nav){
+    menuBtn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && nav.classList.contains('open')){
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  var input = document.getElementById('searchInput');
+  var btn = document.getElementById('searchBtn');
+  var grid = document.getElementById('cardGrid');
+  var noResult = document.getElementById('noResult');
+
+  function doSearch(){
+    var q = (input.value || '').trim().toLowerCase();
+    if(!grid) return;
+    var cards = grid.querySelectorAll('.card');
+    var shown = 0;
+    cards.forEach(function(card){
+      var key = (card.getAttribute('data-key') || '') + ' ' + card.textContent.toLowerCase();
+      var hit = !q || key.toLowerCase().indexOf(q) !== -1;
+      card.style.display = hit ? '' : 'none';
+      if(hit) shown++;
+    });
+    if(noResult){
+      noResult.classList.toggle('show', shown === 0);
+    }
+  }
+
+  if(btn){ btn.addEventListener('click', doSearch); }
+  if(input){
+    input.addEventListener('input', doSearch);
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+    });
+  }
+
+  var favBtn = document.getElementById('favBtn');
+  if(favBtn){
+    favBtn.addEventListener('click', function(){
+      favBtn.textContent = favBtn.textContent === '我的片单' ? '已加入片单 ✓' : '我的片单';
+    });
+  }
+})();
+</script>
+</body>
+  </html>
